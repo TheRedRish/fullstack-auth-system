@@ -10,13 +10,17 @@ export async function fetchGet(endpoint) {
 }
 
 export async function fetchPost(endpoint, body) {
-    const response = await fetch(import.meta.env.VITE_BASE_URL + endpoint, {
-        method: 'POST',
-        credentials: 'include',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-    });
-    return response;
+    try {
+        const response = await fetch(import.meta.env.VITE_BASE_URL + endpoint, {
+            method: 'POST',
+            credentials: 'include',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(body)
+        });
+        return response;
+    } catch (error) {
+        throw error;
+    }
 }

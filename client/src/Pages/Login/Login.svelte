@@ -1,8 +1,9 @@
 <script>
+  import { authStore } from "../../stores/auth";
   import { fetchPost } from "../../util/fetchUtil";
-
   // import { goto } from '$app/navigation';
   // import { showToast } from '$lib/stores/toast';
+
 
   let email = "your@email.com";
   let password = "1234";
@@ -10,22 +11,7 @@
 
   async function handleLogin(event) {
     event.preventDefault();
-    try {
-      const response = await fetchPost("/api/auth/login", { email, password });
-
-      const data = await response.json();
-
-      console.log(data);
-
-      if (response.ok) {
-        // showToast(`Welcome back, ${data.user.name}!`, 'success');
-        // goto('/dashboard');
-      } else {
-        // showToast(data.error, 'error');
-      }
-    } catch (error) {
-      console.error(error);
-    }
+    authStore.login(email, password);
   }
 </script>
 

@@ -21,7 +21,6 @@ app.use(cors({
     credentials: true
 }));
 
-
 // --------------------------------------
 // ROUTES
 // --------------------------------------
@@ -30,19 +29,8 @@ app.get('/', (req, res) => {
     res.send('Hello from the server!')
 })
 
-app.get("/test", (req, res) => {
-    res.json({ msg: "ok" });
-});
-
-import loginRouter from './routers/login/loginRouter.js'
-app.use(loginRouter);
-
-app.use((req, res, next) => {
-    res.on("finish", () => {
-        console.log("Response code:", res.statusCode, "Sent?", res.headersSent);
-    });
-    next();
-});
+import authRouter from './routers/auth/authRouter.js'
+app.use(authRouter);
 
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
